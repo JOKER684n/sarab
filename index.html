@@ -57,6 +57,7 @@
     text-align:center;
   }
   .hero{
+    position:relative;
     width:min(96vw,455px);
     margin:0 auto;
     opacity:0;
@@ -67,6 +68,10 @@
     display:block;width:100%;height:auto;
     -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 74%,transparent 99%);
     mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 74%,transparent 99%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:-1px;pointer-events:none;
+    background:radial-gradient(ellipse 74% 66% at 50% 42%,rgba(0,0,0,0) 52%,#000 88%);
   }
   .arabic{
     margin:clamp(4px,2vh,18px) 0 0;
