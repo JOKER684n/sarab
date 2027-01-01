@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SARAB — سراب</title>
+<meta name="description" content="SARAB — سراب. You see it from a distance. Up close, there is nothing.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SARAB — سراب">
+<meta property="og:description" content="You see it from a distance. Up close, there is nothing.">
+<meta property="og:image" content="https://sarab.env.pm/hero.jpg">
+<meta property="og:url" content="https://sarab.env.pm/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sarab.env.pm/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#000;
+    --white:#f4f4f2;
+    --grey:#8b8b88;
+    --dim:#4a4a48;
+    --line:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--ink)}
+  body{
+    color:var(--white);
+    font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    min-height:100svh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* faint aura behind the figure */
+  body::before{
+    content:"";
+    position:fixed;inset:-10% -10% auto -10%;height:120%;
+    background:radial-gradient(58% 42% at 50% 26%,rgba(255,255,255,.085),rgba(255,255,255,.02) 45%,transparent 72%);
+    pointer-events:none;z-index:0;
+  }
+  /* film grain */
+  body::after{
+    content:"";
+    position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.045;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+    mix-blend-mode:screen;
+  }
+  main{
+    position:relative;z-index:2;
+    min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:clamp(24px,6vh,56px) 22px clamp(28px,5vh,48px);
+    text-align:center;
+  }
+  .hero{
+    width:min(92vw,430px);
+    margin:0 auto;
+    opacity:0;
+    animation:rise 1.5s cubic-bezier(.19,1,.22,1) .05s forwards;
+    will-change:opacity,transform;
+  }
+  .hero img{
+    display:block;width:100%;height:auto;
+    -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);
+  }
+  .arabic{
+    margin:clamp(4px,2vh,18px) 0 0;
+    font-family:"Amiri","Segoe UI",serif;
+    font-weight:400;
+    font-size:clamp(34px,10.5vw,46px);
+    line-height:1.5;
+    letter-spacing:.02em;
+    color:#e8e8e5;
+    text-shadow:0 0 26px rgba(255,255,255,.14);
+    opacity:0;animation:rise 1.4s cubic-bezier(.19,1,.22,1) .45s forwards;
+  }
+  .line{
+    margin:clamp(6px,1.6vh,14px) auto 0;
+    max-width:27ch;
+    font-size:clamp(15px,4.4vw,18px);
+    line-height:1.65;
+    font-weight:300;
+    font-style:italic;
+    color:var(--grey);
+    opacity:0;animation:rise 1.4s cubic-bezier(.19,1,.22,1) .7s forwards;
+  }
+  .rule{
+    width:44px;height:1px;background:var(--line);
+    margin:clamp(22px,4.5vh,40px) 0 clamp(14px,2.4vh,20px);
+    opacity:0;animation:fade 1.6s ease 1s forwards;
+  }
+  .mark{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--dim);
+    margin:0;
+    opacity:0;animation:fade 1.6s ease 1.15s forwards;
+  }
+  .mark span{color:#6d6d6a}
+  @keyframes rise{
+    from{opacity:0;transform:translateY(14px) scale(.985)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+  }
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  ::selection{background:#f4f4f2;color:#000}
+  @media (prefers-reduced-motion:reduce){
+    .hero,.arabic,.line,.rule,.mark{animation:none;opacity:1}
+  }
+</style>
+</head>
+<body>
+<main>
+  <figure class="hero">
+    <img src="hero.jpg" width="1000" height="1000" alt="SARAB artwork" fetchpriority="high">
+  </figure>
+  <h1 class="arabic" lang="ar" dir="rtl">سَراب</h1>
+  <p class="line">You see it from a distance. Up close, there is nothing.</p>
+  <div class="rule"></div>
+  <p class="mark"><span>sarab</span>.env.pm</p>
+</main>
+</body>
+</html>
